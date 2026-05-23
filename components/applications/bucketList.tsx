@@ -1,16 +1,17 @@
 "use client"
 
+import { Item } from "@/app/models/item";
 import { fetchBucketList } from "@/app/services/bucketlist.service";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 
 export default function BucketListAppContent() {
-  let items = [1,2,3,2,3,2,3,2,3,2,3,2,3]
+  const [items, setItems] = useState<Item[]>([]);
 
   useEffect(() => {
     async function fetchList() {
-      let list = fetchBucketList();
-      console.log(list);
+      let list: any = await fetchBucketList();
+      setItems(await list.json());
     }
 
     fetchList();
@@ -26,14 +27,15 @@ export default function BucketListAppContent() {
         </div>
       </div>
       {
+        items.length > 0 &&
         items.map((item, i) =>
-          <div className="bg-white h-12 border-b border-gray-200 flex">
+          <div key={i} className="bg-white h-12 border-b border-gray-200 flex">
             <div className="w-1/12 border-r-2 border-red-400 h-full flex items-center justify-end text-2xl px-2">
               {i+1}.)
             </div>
             <div className="px-2 flex items-center">
               <input type="checkbox" />
-              <div className="m-2">Go to the beach</div>
+              <div className="m-2">{item.item}</div>
             </div>
           </div>
         )

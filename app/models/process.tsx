@@ -1,6 +1,6 @@
-import { UUID } from "crypto";
+import { App } from "./app";
 
 export type Process = {
   id: string,
-  name: string
+  app: App
 }

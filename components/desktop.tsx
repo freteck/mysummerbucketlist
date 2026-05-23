@@ -4,15 +4,16 @@ import AppLink from "./appLink";
 import { v4 as uuid } from 'uuid';
 import { Process } from "@/app/models/process";
 import { useState } from "react";
+import { App } from "@/app/models/app";
 
 export default function Desktop() {
   const [processes, setProcesses] = useState<Process[]>([]);
 
-  function launch(appName: string) {
-    console.log(appName)
+  function launch(app: App) {
+    console.log(app.name)
     const process: Process = {
       id: uuid(),
-      name: appName,
+      app: app
     };
     setProcesses([...processes, process]);
   }
@@ -20,20 +21,19 @@ export default function Desktop() {
   function close(processId: string) {
     setProcesses(processes.filter((p) => p.id !== processId))
   }
-  console.log(processes)
-
+  
   return (
     <div className="w-full h-full p-5">
       <div>
         {
           AppLibrary.apps.map((app) => (
-              <AppLink key={app.id} appId={app.id} onClick={() => launch(app.name)}/>
+              <AppLink key={app.id} appId={app.id} onClick={() => launch(app)}/>
           ))
         }
       </div>
       {
         processes.map((process) => (
-          <Window key={process.id} title={process.name} resizeable={true} onClose={() => close(process.id)}/>
+          <Window key={process.id} app={process.app} resizeable={false} onClose={() => close(process.id)}/>
         ))
       }
     </div>

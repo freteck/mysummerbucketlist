@@ -3,9 +3,51 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import { NextResponse } from "next/server";
 
-export async function GET(req: NextApiRequest, res: NextApiResponse) {  
+function randomInt8() {
+  return Math.floor(Math.random() * 2048);
+}
+
+export async function POST(req: Request) {
   try {
-    console.log(process.env.NEXT_PUBLIC_API_URL, process.env.SUPABASE_SERVICE_ROLE_KEY)
+    const body = await req.json();
+
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/BucketListItem`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          id: randomInt8(),
+          item: body.item,
+        }),
+        headers: {
+          apikey: process.env.SUPABASE_SERVICE_ROLE_KEY!,
+          Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY!}`,
+          "Content-Type": "application/json",
+        },
+      }
+    );
+    console.log(response)
+
+    if (!response.ok) {
+      const error = await response.text();
+
+      return NextResponse.json(
+        { error },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json("Added!", {status: 201});
+  } catch (err) {
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function GET() {  
+  try {
     const response = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL}/BucketListItem`,
       {
