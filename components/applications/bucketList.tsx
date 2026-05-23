@@ -1,8 +1,21 @@
 "use client"
 
+import { fetchBucketList } from "@/app/services/bucketlist.service";
+import { useEffect } from "react";
+
 
 export default function BucketListAppContent() {
   let items = [1,2,3,2,3,2,3,2,3,2,3,2,3]
+
+  useEffect(() => {
+    async function fetchList() {
+      let list = fetchBucketList();
+      console.log(list);
+    }
+
+    fetchList();
+  },[]);
+
   return (
     <div className="w-full h-full max-h-150 overflow-y-scroll ">
       <div className="h-18 bg-white border-b border-gray-200 flex items-end">
